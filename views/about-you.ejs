@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About You</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>About You</h1>
+    <p>This page uses the token on every request to personalize your visit.</p>
+
+    <% if (user) { %>
+      <p>You are logged in as <strong><%= user.name || "User" %></strong>.</p>
+      <p>Role: <strong><%= user.role %></strong></p>
+      <a href="/about-me">About Me</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <p>You are not logged in.</p>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </div>
+</body>
+</html>

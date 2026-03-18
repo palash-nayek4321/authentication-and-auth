@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Dashboard</h1>
+    <p>Welcome <strong><%= user.name %></strong></p>
+    <p>Email: <%= user.email %></p>
+    <p>Role: <%= user.role %></p>
+
+    <a href="/">Home</a>
+    <% if (user.role === "admin") { %>
+      <a href="/admin">Admin</a>
+    <% } %>
+    <a href="/logout">Logout</a>
+  </div>
+</body>
+</html>
